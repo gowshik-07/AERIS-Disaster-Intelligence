@@ -177,3 +177,4 @@ npm.cmd test
 4. **Routing & Active Verification**: Without `OSRM_BASE_URL`, routing uses a local NetworkX graph (`LOCAL_GRAPH_FALLBACK`) with nominal average speed estimates. Active verification uses a transparent heuristic Verification Priority Score (`VPS`), not Bayesian information gain, and never triggers autonomous drone flight.
 5. **Basemap Tiles**: Leaflet map basemap tiles require internet access to CARTO/OpenStreetMap; offline environments show a graceful tile-unavailable notice while keeping vector intelligence layers active.
 6. **Human Safety**: Detected person counts represent visual detections only, never confirmed trapped survivor counts. No external emergency services are dispatched automatically.
+"# AERIS-Disaster-Intelligence" 
