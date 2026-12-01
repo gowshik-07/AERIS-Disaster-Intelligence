@@ -1,0 +1,6 @@
+# Optional local ML / YOLOv8 inference dependencies (exceeds serverless 500 MB limits)
+# Install locally after requirements.txt:
+#   pip install -r requirements-ml.txt
+# Or for CPU-only PyTorch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+ultralytics==8.3.58

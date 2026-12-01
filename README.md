@@ -99,10 +99,12 @@ AERIS/
 ```powershell
 cd backend
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
-> **Note on Ultralytics / PyTorch**: `requirements.txt` lists `ultralytics==8.3.58`. On CPU-only laptops or slow connections where downloading large CUDA wheels is undesirable, you may install core packages without `ultralytics` (or install CPU-only PyTorch first via `pip install torch --index-url https://download.pytorch.org/whl/cpu` followed by `pip install ultralytics==8.3.58`). When `ultralytics` or model weights are unavailable, AERIS automatically activates its clearly labelled `OPENCV_FALLBACK` detector.
+> **Note on Ultralytics / PyTorch & Serverless Deployment**: Core runtime dependencies are in `backend/requirements.txt` (under ~350 MB unpacked, compatible with Vercel's 500 MB Python Function limit). Optional YOLOv8/PyTorch weights are separated into `backend/requirements-ml.txt` because CUDA PyTorch wheels (~5.5 GB) exceed serverless limits. To enable local YOLOv8 inference, run `.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt` (or install CPU-only PyTorch first via `pip install torch --index-url https://download.pytorch.org/whl/cpu`). When `ultralytics` or weights are unavailable, AERIS automatically activates `OPENCV_FALLBACK`.
+>
+> On Vercel (`VERCEL=1`), writable SQLite/storage paths automatically default to `/tmp` (ephemeral across cold starts); set `DATABASE_URL` to a managed PostgreSQL URL for persistent cloud storage.
 
 ### Frontend Setup
 ```powershell

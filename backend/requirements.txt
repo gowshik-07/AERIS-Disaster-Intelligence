@@ -12,7 +12,4 @@ pyproj==3.7.0
 networkx==3.4.2
 reportlab==4.2.5
 httpx==0.28.1
-pytest==8.3.4
-# Optional / ML & GeoTIFF (installed cleanly; backend falls back gracefully if unavailable)
-ultralytics==8.3.58
 rasterio==1.4.3

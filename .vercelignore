@@ -1,0 +1,30 @@
+# Python virtualenvs & caches
+.venv/
+backend/.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases & runtime files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backend/data/
+data/
+*.pt
+*.pth
+*.onnx
+
+# Tests & local git/logs
+backend/tests/
+.git/
+*.log
+*.tsbuildinfo
+
+# Local node_modules (Vercel installs fresh during frontend build)
+node_modules/
+frontend/node_modules/
+frontend/dist/

@@ -1,5 +1,6 @@
 """Application configuration loaded from environment variables."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import List
@@ -7,10 +8,17 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+DEFAULT_DB_URL = (
+    "sqlite:////tmp/aeris.db"
+    if IS_VERCEL
+    else f"sqlite:///{(BASE_DIR / 'aeris.db').as_posix()}"
+)
+DEFAULT_DATA_DIR = Path("/tmp/aeris_data") if IS_VERCEL else (BASE_DIR / "data")
 
 
 class Settings(BaseSettings):
-    """AERIS runtime settings with safe local defaults."""
+    """AERIS runtime settings with safe local and serverless defaults."""
 
     model_config = SettingsConfigDict(
         env_file=str(BASE_DIR / ".env"),
@@ -23,11 +31,11 @@ class Settings(BaseSettings):
     aeris_port: int = 8000
     aeris_cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    database_url: str = f"sqlite:///{(BASE_DIR / 'aeris.db').as_posix()}"
+    database_url: str = DEFAULT_DB_URL
 
-    upload_dir: str = str(BASE_DIR / "data" / "uploads")
-    processed_dir: str = str(BASE_DIR / "data" / "processed")
-    export_dir: str = str(BASE_DIR / "data" / "exports")
+    upload_dir: str = str(DEFAULT_DATA_DIR / "uploads")
+    processed_dir: str = str(DEFAULT_DATA_DIR / "processed")
+    export_dir: str = str(DEFAULT_DATA_DIR / "exports")
 
     max_image_upload_mb: int = 50
     max_video_upload_mb: int = 150
